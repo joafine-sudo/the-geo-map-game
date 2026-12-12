@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <UseWPF>true</UseWPF>
+    <AssemblyName>TheGeoMapGame</AssemblyName>
+    <RootNamespace>TheGeoMapGame</RootNamespace>
+    <Product>The Geo Map Game</Product>
+    <ApplicationIcon>icon.ico</ApplicationIcon>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.2739.15" />
+  </ItemGroup>
+
+  <!-- O icon.ico fica dentro do .exe (ícone do ficheiro + ícone da janela/barra de tarefas) -->
+  <ItemGroup>
+    <Resource Include="icon.ico" />
+  </ItemGroup>
+
+  <!-- O website.html fica embutido dentro do .exe -->
+  <ItemGroup>
+    <EmbeddedResource Include="website.html" LogicalName="website.html" />
+  </ItemGroup>
+
+</Project>
