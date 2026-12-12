@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Geo Map Game – Guess the flag. Light up the map.</title>
+<meta name="description" content="The Geo Map Game is a free Windows flag quiz with 230 countries and islands, a world map that fills with flags, a collection, missions and levels.">
+<meta property="og:title" content="The Geo Map Game">
+<meta property="og:description" content="Guess the flag. Light up the map. 230 countries and islands.">
+<meta name="theme-color" content="#16181d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='12' height='12' rx='3' fill='%23e0454b'/%3E%3Crect x='18' y='2' width='12' height='12' rx='3' fill='%23ffd23f'/%3E%3Crect x='2' y='18' width='12' height='12' rx='3' fill='%2322a36a'/%3E%3Crect x='18' y='18' width='12' height='12' rx='3' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#16181d;--card:#1f232b;--line:rgba(255,255,255,.1);--txt:#eef1f7;--mut:#a3acbd;--acc:linear-gradient(135deg,#ffd23f,#ff9a3d)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--txt);line-height:1.55}
+a{color:inherit}
+.wrap{width:min(1080px,100% - 40px);margin:0 auto}
+nav{position:sticky;top:0;z-index:5;background:rgba(22,24,29,.92);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;text-decoration:none}
+.nl{display:flex;gap:22px;align-items:center;font-size:15px;color:var(--mut)}
+.nl a{text-decoration:none}.nl a:hover{color:#fff}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 30px;border-radius:999px;background:var(--acc);color:#1b1300!important;font-weight:800;text-decoration:none;box-shadow:0 10px 34px rgba(255,160,40,.35);transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 16px 40px rgba(255,160,40,.5)}
+.btn.sm{padding:9px 20px;font-size:14px;box-shadow:none}
+.btn.ghost{background:transparent;color:var(--txt)!important;border:1px solid var(--line);box-shadow:none}
+.btn.ghost:hover{background:rgba(255,255,255,.07)}
+.hero{padding:84px 0 56px;text-align:center}
+.hero h1{margin:0 0 14px;font-size:clamp(40px,8vw,84px);line-height:.98;letter-spacing:-.045em;background:linear-gradient(120deg,#fff 25%,#ffd23f 55%,#7bd0ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{max-width:560px;margin:0 auto 28px;font-size:20px;color:var(--mut)}
+.row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.small{margin-top:16px;font-size:14px;color:var(--mut)}
+.marq{overflow:hidden;padding:18px 0;border-block:1px solid var(--line);background:#12141a}
+.track{display:flex;gap:16px;width:max-content;animation:slide 50s linear infinite}
+.track img{width:64px;height:44px;object-fit:cover;border-radius:6px;flex:none}
+@keyframes slide{to{transform:translateX(-50%)}}
+section{padding:72px 0}
+h2{margin:0 0 8px;font-size:clamp(28px,4vw,40px);letter-spacing:-.03em}
+.lead{margin:0 0 34px;color:var(--mut);max-width:600px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{padding:22px;border:1px solid var(--line);border-radius:18px;background:var(--card);transition:transform .2s,border-color .2s}
+.card:hover{transform:translateY(-4px);border-color:rgba(255,255,255,.28)}
+.card i{display:grid;place-items:center;width:44px;height:44px;margin-bottom:14px;border-radius:12px;background:var(--acc);font-style:normal;font-size:22px}
+.card h3{margin:0 0 6px;font-size:19px}.card p{margin:0;color:var(--mut);font-size:15px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:16px;text-align:center}
+.stats b{display:block;font-size:44px;letter-spacing:-.04em;background:var(--acc);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stats span{color:var(--mut);font-size:15px}
+.lv{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.lv div{padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.lv b{display:flex;align-items:center;gap:10px}.lv b::before{content:"";width:14px;height:14px;border-radius:4px;background:var(--c)}
+.lv span{color:var(--mut);font-size:14px}
+.steps{counter-reset:s;display:grid;gap:14px;padding:0;list-style:none}
+.steps li{counter-increment:s;display:flex;gap:16px;align-items:flex-start;padding:18px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.steps li::before{content:counter(s);flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--acc);color:#1b1300;font-weight:800}
+.cta{text-align:center;padding:64px 20px;border:1px solid var(--line);border-radius:26px;background:radial-gradient(ellipse at 50% 0,#2a303b,var(--card) 70%)}
+.cta p{color:var(--mut);margin:0 0 24px}
+details{padding:16px 18px;margin-bottom:10px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+summary{cursor:pointer;font-weight:700}details p{margin:10px 0 0;color:var(--mut)}
+footer{padding:36px 0 48px;border-top:1px solid var(--line);color:var(--mut);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between}
+footer a{text-decoration:none;margin-left:16px}footer a:hover{color:#fff}
+@media(max-width:640px){.nl a:not(.btn){display:none}.hero{padding-top:56px}}
+@media(prefers-reduced-motion:reduce){.track{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="logo" href="#top"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="12" height="12" rx="3" fill="#e0454b"/><rect x="18" y="2" width="12" height="12" rx="3" fill="#ffd23f"/><rect x="2" y="18" width="12" height="12" rx="3" fill="#22a36a"/><rect x="18" y="18" width="12" height="12" rx="3" fill="#fff"/></svg>The Geo Map Game</a>
+  <div class="nl"><a href="#features">Features</a><a href="#levels">Levels</a><a href="#faq">FAQ</a><a class="btn sm" href="https://github.com/joafine-sudo/the-geo-map-game/releases/tag/geo">Download</a></div>
+</div></nav>
+
+<header class="hero" id="top"><div class="wrap">
+  <h1>Guess the flag.<br>Light up the map.</h1>
+  <p>A free flag quiz for Windows. Name the country, watch its flag fill the world map, and collect every flag.</p>
+  <div class="row">
+    <a class="btn" href="https://github.com/joafine-sudo/the-geo-map-game/releases/tag/geo">⬇ Download for Windows</a>
+    <a class="btn ghost" href="#features">See what's inside</a>
+  </div>
+  <div class="small">Windows 10 / 11 · 64-bit · Free</div>
+</div></header>
+
+<div class="marq" aria-hidden="true"><div class="track" id="track"></div></div>
+
+<section id="features"><div class="wrap">
+  <h2>Everything in one game</h2>
+  <p class="lead">Quick rounds, a living world map and plenty of reasons to come back.</p>
+  <div class="grid">
+    <div class="card"><i>🚩</i><h3>230 countries &amp; islands</h3><p>From the big ones to tiny island nations and territories. Every flag has its own difficulty tier.</p></div>
+    <div class="card"><i>🗺️</i><h3>A map that fills with flags</h3><p>Every correct answer paints that country on the world map with its own flag. The camera flies to it.</p></div>
+    <div class="card"><i>🧩</i><h3>Your collection</h3><p>All the flags you've found sit in a square grid. Click one to see its country, continent and tier.</p></div>
+    <div class="card"><i>⭐</i><h3>Missions &amp; levels</h3><p>Endless missions give XP and level you up: collect flags, hit streaks, explore continents.</p></div>
+    <div class="card"><i>🔊</i><h3>Sounds &amp; music</h3><p>Sound effects for every answer and optional background music, with a volume slider.</p></div>
+    <div class="card"><i>💾</i><h3>Saves automatically</h3><p>Your progress is stored on your PC. You can reset the collection any time.</p></div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="stats">
+    <div><b>230</b><span>countries &amp; islands</span></div>
+    <div><b>5</b><span>round lengths</span></div>
+    <div><b>4</b><span>difficulty tiers</span></div>
+    <div><b>7</b><span>continents &amp; regions</span></div>
+  </div>
+</div></section>
+
+<section id="levels" style="padding-top:0"><div class="wrap">
+  <h2>Pick your round</h2>
+  <p class="lead">Short warm-up or full marathon — you choose how many flags.</p>
+  <div class="lv">
+    <div style="--c:#22a36a"><b>Easy</b><span>10 flags</span></div>
+    <div style="--c:#ffd23f"><b>Medium</b><span>20 flags</span></div>
+    <div style="--c:#ff8a3d"><b>Hard</b><span>35 flags</span></div>
+    <div style="--c:#e0454b"><b>Extreme</b><span>50 flags</span></div>
+    <div style="--c:#9b6bff"><b>Master</b><span>100 flags</span></div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <h2>How to play</h2>
+  <p class="lead">No account, no setup.</p>
+  <ol class="steps">
+    <li><div><b>Press Start</b><br><span style="color:var(--mut)">Choose a round length.</span></div></li>
+    <li><div><b>Name the flag</b><br><span style="color:var(--mut)">Pick the right country out of four options (keys 1–4 work too).</span></div></li>
+    <li><div><b>Fill the map</b><br><span style="color:var(--mut)">Correct answers go to your collection and light up the world map.</span></div></li>
+  </ol>
+</div></section>
+
+<section><div class="wrap"><div class="cta">
+  <h2>Ready to find them all?</h2>
+  <p>Download the latest version from GitHub.</p>
+  <a class="btn" href="https://github.com/joafine-sudo/the-geo-map-game/releases/tag/geo">⬇ Download The Geo Map Game</a>
+  <div class="small">Windows 10 / 11 · 64-bit</div>
+</div></div></section>
+
+<section id="faq" style="padding-top:0"><div class="wrap">
+  <h2>FAQ</h2><p class="lead"></p>
+  <details><summary>Is it free?</summary><p>Yes, completely free.</p></details>
+  <details><summary>Do I need internet?</summary><p>Yes. The flag images are loaded online, so you need a connection to play.</p></details>
+  <details><summary>It won't open. What do I need?</summary><p>The game uses Microsoft WebView2. It comes with Windows 11; on Windows 10 install the WebView2 Runtime from Microsoft.</p></details>
+  <details><summary>Where is my progress saved?</summary><p>On your own PC, automatically. You can wipe it from the Collection page with Reset collection.</p></details>
+  <details><summary>Windows says the app is unknown.</summary><p>The app isn't code-signed yet. Click More info, then Run anyway.</p></details>
+</div></section>
+
+<footer><div class="wrap">
+  <span>© 2026 The Geo Map Game</span>
+  <span><a href="https://github.com/joafine-sudo/the-geo-map-game/releases/tag/geo">Download</a><a href="https://discord.gg/We6xFMA8uY">Discord</a><a href="https://fc-cloud.vercel.app/">Website</a></span>
+</div></footer>
+
+<script>
+(function(){
+  var c='br jp ca de fr it au in mx za kr ar eg no pt gr es se nl tr us gb cn ru ch at be dk fi ie pl ua is nz th vn id my ph sg pk sa ae il ma ng ke cl pe co cu jm hr rs ro cz hu'.split(' '),h='';
+  for(var k=0;k<2;k++)c.forEach(function(x){h+='<img loading="lazy" alt="" src="https://flagcdn.com/w80/'+x+'.png">'});
+  document.getElementById('track').innerHTML=h;
+})();
+</script>
+</body>
+</html>
